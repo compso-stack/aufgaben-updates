@@ -9,7 +9,7 @@
 <body>
 <main>
 <h1>Datenschutzerklärung für die App „KiPa – Kids &amp; Parents“</h1>
-<p class="muted">Stand: 30. November 2026</p>
+<p class="muted">Stand: 1. Dezember 2026</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>Anders Pomp<br>Brüchkoppel 21<br>24576 Hitzhusen, Deutschland<br>E-Mail: <a href="mailto:kipa.info.app@gmail.com">kipa.info.app@gmail.com</a></p>
@@ -26,6 +26,7 @@
   <li>Kamerabilder für das Aufwecken des Tablets werden nur auf dem Gerät ausgewertet, nie gespeichert oder gesendet.</li>
   <li>Die Handyzeit-Sperre wertet aus, welche App gerade offen ist – nur auf dem Handy des Kindes; an die Familie geht nur die Zahl der verbrauchten Minuten, nie welche Apps genutzt wurden.</li>
   <li>Den Standort eines Kinderhandys (oder einer dem Kind zugeordneten KiPa-Uhr) gibt es nur, wenn die Eltern ihn einschalten und auf dem Kinderhandy erlaubt wird; gespeichert wird nur der letzte Standort und, falls eingeschaltet, der Schulweg der letzten 7 Tage – sichtbar nur für die Eltern. Solange geteilt wird, zeigt das Gerät des Kindes dauerhaft die Benachrichtigung „📍 KiPa teilt den Standort“.</li>
+  <li>Den Perioden-Kalender gibt es nur für Personen, für die die Eltern ihn freischalten; jeder Eintrag ist Ende-zu-Ende verschlüsselt und nur für diese Person (bei Kindern auf Wunsch auch für die Eltern) lesbar – nie auf dem Familien-Tablet.</li>
   <li>Konto und Daten lassen sich jederzeit in der App löschen (⚙ → 🛡️ Datenschutz &amp; Konto).</li>
 </ul>
 
@@ -96,6 +97,10 @@
 
 <h2>9h. KiPa auf der Smartwatch (optional)</h2>
 <p>Die KiPa-App für Uhren mit Wear OS wird mit einem Eltern-Handy verbunden: Die Uhr zeigt einen sechsstelligen Code, der am Handy eingetippt wird. Dafür speichert unser Cloudflare Worker (Ziffer 11) den Code mit einem Zufallsgeheimnis für höchstens 10 Minuten; nach der Bestätigung meldet sich die Uhr mit einem von Firebase ausgestellten Zugang beim Konto dieses Elternteils an. Die Uhr legt in den Familiendaten ihren Namen (z. B. „Anders’ Uhr“), ob sie gerade verliehen ist (Leih-Modus), eine Push-Kennung und ihren öffentlichen Schlüssel ab. Sie zeigt Chats, sendet Nachrichten und Sprachnachrichten (verschlüsselt wie am Handy) und kann telefonieren; das Mikrofon nutzt sie nur beim Aufnehmen und Telefonieren.</p>
+
+<h2>9i. Perioden-Kalender (optional)</h2>
+<p>Eltern können den Perioden-Kalender (seit Version 1.33) für einzelne Personen der Familie freischalten – für sich selbst, den anderen Elternteil oder ein Kind. Er erscheint nur auf den Handys dieser Person (bei einem Kind auf seinem eigenen Handy), nie auf dem Familien-Tablet und nicht auf der Smartwatch. Eingetragen werden pro Tag die Stärke der Blutung, das Ende der Periode, Beschwerden, Stimmung und eine Notiz. Das sind Gesundheitsdaten; mit dem Eintragen willigen Sie ausdrücklich in diese Verarbeitung ein (Art. 9 Abs. 2 lit. a DSGVO), für ein Kind die Eltern.</p>
+<p>Jeder Eintrag wird schon auf dem Gerät Ende-zu-Ende verschlüsselt (wie der Messenger, Ziffer 5c) und erst dann in den Familiendaten (Firestore, EU) gespeichert – auch das Datum steht nur im verschlüsselten Teil. Lesen können ihn nur die Geräte der Person selbst und, wenn die Eltern es bei einem Kind eingeschaltet haben („Eltern sehen mit“), die Handys der Eltern; bei einem Elternteil nur er oder sie selbst. Weder wir noch Google noch die anderen Familienmitglieder können die Einträge lesen. Kommt ein neues Handy dazu, verschlüsselt ein bisheriges Gerät dieser Person die Einträge beim nächsten Öffnen von KiPa auch für das neue. Vorhersage, fruchtbare Tage (nur für Erwachsene, nur wenn die Person sie einschaltet) und die Statistik berechnet nur das Gerät. Die Erinnerung zwei Tage vor der erwarteten Periode stellt nur das Handy der Person selbst ein; auf dem Sperrbildschirm zeigt sie keinen Inhalt. Einträge lassen sich einzeln oder alle auf einmal löschen; wird der Kalender ausgeschaltet, bleiben sie verschlüsselt gespeichert, bis sie gelöscht werden. Beim Löschen der Familie und beim Löschen des eigenen Kontos (Eltern) werden sie mit gelöscht.</p>
 
 <h2>10. Home Assistant (optional)</h2>
 <p>Wenn Sie die App mit Ihrem eigenen Home Assistant verbinden, werden Adresse und Zugangsschlüssel nur auf diesem Gerät gespeichert. Sie sind von Android-Sicherungen ausgenommen und werden nie an unsere oder an andere Server gesendet. Die App spricht direkt mit Ihrem Home Assistant; außerhalb des Heimnetzes nur verschlüsselt (https).</p>
