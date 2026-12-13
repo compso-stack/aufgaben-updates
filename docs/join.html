@@ -11,6 +11,11 @@
   .code { font: 700 2.2rem/1.2 ui-monospace, monospace; letter-spacing: .12em; text-align: center; padding: 12px;
           border: 2px dashed var(--muted); border-radius: 12px; margin: 8px 0 4px; }
   ol li { margin: 8px 0; }
+  .warn { border: 2px solid #ffa726; background: rgba(255,167,38,.12); border-radius: 14px; padding: 4px 16px 12px; margin: 16px 0; }
+  .btn2 { display: block; width: 100%; text-align: center; background: transparent; color: inherit; font: inherit;
+          font-weight: 700; padding: 12px; border: 2px solid #26a69a; border-radius: 14px; margin: 10px 0; cursor: pointer; }
+  .link { width: 100%; box-sizing: border-box; font: .85rem ui-monospace, monospace; padding: 8px; border-radius: 8px;
+          border: 1px solid var(--muted); background: transparent; color: inherit; }
 </style>
 </head>
 <body>
@@ -18,10 +23,29 @@
 <h1>👨‍👩‍👧 Willkommen bei KiPa!</h1>
 <p id="role">Du wurdest eingeladen, einer Familie in KiPa beizutreten.</p>
 
+<div class="warn" id="inapp" hidden>
+  <h2>🌐 Erst im Browser öffnen</h2>
+  <p>Diese Seite ist im Fenster des QR-Scanners aufgegangen. Dort startet der Download oft nicht.</p>
+  <button class="btn2 tobrowser">🌐 Im Browser öffnen</button>
+  <button class="btn2 copy">📋 Link kopieren</button>
+  <p class="muted">Klappt beides nicht? Oben rechts auf ⋮ tippen und „Im Browser öffnen“ wählen – oder den Link unten
+  lange drücken, kopieren und in einen Browser einfügen (z. B. Chrome, Firefox, Samsung Internet).</p>
+  <input class="link" readonly>
+</div>
+
 <h2>1. KiPa installieren</h2>
+<p class="muted">Zum ersten Mal? Hier steht jeder Schritt einzeln: <a href="anleitung.html">📱 Anleitung für Einsteiger</a></p>
 <a class="btn" href="https://github.com/compso-stack/aufgaben-updates/releases/latest/download/aufgaben.apk">⬇️ KiPa herunterladen</a>
 <p class="muted">Nur für Android. Nach dem Herunterladen die Datei öffnen; Android fragt einmal, ob Apps aus dieser Quelle
 installiert werden dürfen – erlauben, dann „Installieren“. Ist KiPa schon installiert, geht es gleich mit Schritt 2 weiter.</p>
+<details id="nodl">
+  <summary class="muted">Download startet nicht?</summary>
+  <p class="muted">Manche QR-Scanner zeigen Seiten in einem eigenen Fenster, das nichts herunterladen kann. Dann die Seite in
+  deinem Browser öffnen:</p>
+  <button class="btn2 tobrowser">🌐 Im Browser öffnen</button>
+  <button class="btn2 copy">📋 Link kopieren</button>
+  <input class="link" readonly>
+</details>
 
 <h2>2. Familie beitreten</h2>
 <a class="btn" id="open" href="#" hidden>✅ In KiPa beitreten</a>
@@ -60,6 +84,28 @@ Eltern-Handy an. Klappt das nicht, geht es auch so:</p>
     open.hidden = false;
     document.getElementById("openhint").hidden = false;
   }
+  // QR scanners often show the page in their own WebView, which can't download. Hand the same page (fragment
+  // included, so the invitation still never reaches a server) to the phone's default browser – whichever it is:
+  // an intent link without a package lets Android pick it. Copying the link is the fallback.
+  const android = /Android/i.test(navigator.userAgent);
+  const inApp = android && /; wv\)|FBAN|FBAV|Instagram|Line\/|GSA\//.test(navigator.userAgent);
+  document.getElementById("inapp").hidden = !inApp;
+  if (inApp) document.getElementById("nodl").hidden = true;
+  document.querySelectorAll(".link").forEach(e => e.value = location.href);
+  document.querySelectorAll(".tobrowser").forEach(b => b.onclick = () => {
+    location.href = android
+      ? "intent://" + location.host + location.pathname + location.hash +
+        "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end"
+      : location.href;
+  });
+  document.querySelectorAll(".copy").forEach(b => b.onclick = async () => {
+    const field = b.parentNode.querySelector(".link");
+    let ok = false;
+    try { await navigator.clipboard.writeText(location.href); ok = true; } catch (e) {}
+    if (!ok) { field.focus(); field.select(); try { ok = document.execCommand("copy"); } catch (e) {} }
+    b.textContent = ok ? "✅ Kopiert – jetzt im Browser einfügen" : "Link unten lange drücken und kopieren";
+  });
+
   const j = (p.get("j") || "").replace(/[^A-Z0-9]/g, "");
   if (j.length === 6) {
     document.getElementById("code").textContent = j.slice(0, 3) + " " + j.slice(3);
