@@ -29,6 +29,7 @@ ausgewählt habt.</p>
   <label><input type="checkbox" value="switch">🎮 Nintendo Switch</label>
   <label><input type="checkbox" value="playstation">🎮 PlayStation</label>
   <label><input type="checkbox" value="xbox">🎮 Xbox</label>
+  <label><input type="checkbox" value="timer">💻 PC &amp; andere</label>
 </div>
 <p id="none" style="color:#777">Kreuzt oben an, welche Geräte eure Kinder haben.</p>
 
@@ -103,6 +104,18 @@ wird – Spielzeit freischalten oder begrenzen kann es nicht. Spielzeit bitte we
 <h2>🎮 Xbox</h2>
 <div class="no">Geht leider (noch) nicht. Die Xbox-Integration von Home Assistant zeigt nur den Status, Bildschirmzeit lässt sich
 damit nicht freischalten. Spielzeit bitte weiter in der App „Xbox Family Settings“ einstellen.</div>
+</section>
+
+<section data-d="timer">
+<h2>💻 PC &amp; andere (Zeit-Helfer)</h2>
+<p>Für Geräte, die Home Assistant nicht selbst sperren kann (PC, ein eigener Spiele-Server …): KiPa trägt nur ein,
+<b>bis wann</b> die gekaufte Zeit läuft – sperren oder abmelden muss etwas anderes, z. B. eine Automation.</p>
+<ol>
+<li>Home Assistant → Einstellungen → Geräte &amp; Dienste → Helfer → <b>Helfer erstellen</b> → <b>Datum und/oder Uhrzeit</b>.</li>
+<li>Name <b>„KiPa PC“</b> (die Entität muss mit <code>input_datetime.kipa_</code> anfangen), Typ <b>Datum und Uhrzeit</b>.</li>
+<li>In KiPa ⚙ → 🏠 Home Assistant → <b>Geräte suchen</b>: „💻 PC“ erscheint im Shop.</li>
+<li>Eine Automation prüft z. B. jede Minute, ob <code>input_datetime.kipa_pc</code> vorbei ist, und sperrt dann.</li>
+</ol>
 </section>
 
 <section id="connect">
